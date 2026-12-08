@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Attune to the Moon · app concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--ink:#33284A;--bg:#F6F3F1;--paper:#fff;--lil:#E9E3F0;--rose:#B8765F;--mut:rgba(51,40,74,.66);--line:rgba(51,40,74,.14);--f:"Cormorant Garamond",Georgia,serif;--c:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--c);color:var(--ink);background:#E9E4E6;min-height:100vh;font-variant-numeric:lining-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+header.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top img{height:26px}header.top small{color:var(--mut)}header.top .sp{flex:1}
+.tag{border:1px solid var(--line);border-radius:30px;padding:5px 14px;font-size:13px}
+.tag[aria-pressed=true]{background:var(--ink);color:#fff}
+.layout{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:22px}
+.rail{display:flex;flex-direction:column;gap:6px;width:170px;padding-top:30px}
+.rail button{text-align:left;padding:9px 14px;border-radius:12px;font-size:14px}
+.rail button.on{background:var(--ink);color:#fff}
+.notes{width:290px;padding-top:30px}
+.notes h2{font:600 32px/1.05 var(--f);margin-bottom:10px}
+.notes li{font-size:14.5px;line-height:1.5;margin:0 0 10px 18px}
+.notes p{font-size:12px;line-height:1.5;color:var(--mut);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+body[data-notes=off] .notes{display:none}
+.phone{width:390px;height:820px;border-radius:56px;background:#14111d;padding:10px;box-shadow:0 30px 60px rgba(40,25,60,.25);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg)}
+.sbar{position:absolute;z-index:5;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:6px 32px 0;font-size:14px;font-weight:600;background:var(--bg)}
+.island{position:absolute;top:10px;left:50%;width:112px;height:30px;margin-left:-56px;border-radius:20px;background:#0b0910;z-index:6}
+#view{position:absolute;top:46px;bottom:78px;left:0;right:0;overflow-y:auto;padding:10px 20px 24px;scrollbar-width:none}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:12px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mut)}
+.tabs button i{font-style:normal;font-size:20px;line-height:22px}
+.tabs button.on{color:var(--ink);font-weight:600}
+h1{font:600 34px/1 var(--f)}h1 em,h2 em{font-weight:500}
+h2{font:600 25px/1.05 var(--f);margin:24px 0 10px}
+.eye{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.sub{color:var(--mut);font-size:14px;line-height:1.45;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.me{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;flex:none}
+.card{background:var(--paper);border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 2px 12px rgba(51,40,74,.06)}
+.hero{overflow:hidden;padding:0;margin-top:14px}
+.art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--lil)}
+.hero .art{height:250px;aspect-ratio:auto;object-position:center 30%}
+.hero .in{padding:14px 18px 18px}
+.hero h3,.big{font:600 27px/1.05 var(--f)}
+.btn{display:block;width:100%;height:50px;border-radius:30px;background:var(--ink);color:#fff;font-weight:500;letter-spacing:.04em;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.now button{background:#fff;border-radius:20px;padding:14px;text-align:left;box-shadow:0 2px 12px rgba(51,40,74,.06)}
+.now i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
+.now b{display:block;font:600 19px/1.05 var(--f)}.now span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.grid button{text-align:center;font-size:12px}
+.grid img{border-radius:16px;margin-bottom:4px}
+.grid .rest img{filter:saturate(.55);opacity:.78}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 13px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li:last-child{border:0}.li b{display:block;font-weight:600}.li span{color:var(--mut);font-size:13px}
+.li .d{width:44px;flex:none;text-align:center;font:600 22px/1 var(--f)}.li .d small{display:block;font:500 10px var(--c);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+svg.wheel{display:block;width:100%;margin-top:8px}
+.wheel g[data-sign]{cursor:pointer}
+textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:18px;padding:14px;font:400 15px/1.5 var(--c);color:var(--ink);background:#fff;resize:none;margin-top:12px}
+.hold{border:1px dashed var(--rose);border-radius:18px;padding:14px;font-size:13.5px;line-height:1.5;margin-top:12px}
+.sw{width:46px;height:28px;border-radius:20px;background:#d5cfdc;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-pressed=true]{background:var(--ink)}.sw[aria-pressed=true]:after{left:21px}
+#player{position:absolute;inset:0;z-index:8;background:linear-gradient(#171229,#2a2145);color:#F4EFFA;padding:56px 26px 26px;display:none;flex-direction:column;overflow-y:auto}
+#player.on{display:flex}
+#player .art{width:210px;height:210px;aspect-ratio:auto;border-radius:50%;margin:8px auto 18px;flex:none}
+#player h3{font:600 28px/1.1 var(--f);text-align:center}
+#player .sub{color:rgba(244,239,250,.7);text-align:center}
+#player .chips{justify-content:center}
+#player .chip{background:transparent;color:#F4EFFA;border-color:rgba(255,255,255,.3)}
+#player .chip[aria-pressed=true]{background:#F4EFFA;color:#241c3b}
+#player .li{border-color:rgba(255,255,255,.15);justify-content:space-between}#player .li span{color:#F4EFFA;font-size:14px}
+#player .sw{background:rgba(255,255,255,.25)}#player .sw[aria-pressed=true]{background:var(--rose)}
+#player .btn{background:#F4EFFA;color:#241c3b;flex:none}
+#player .btn.ghost{background:transparent;color:#F4EFFA;border-color:rgba(255,255,255,.4)}
+.bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:20px;flex:none}.bar i{display:block;height:100%;width:0;background:#F4EFFA;border-radius:4px}
+.time{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:6px}
+.x{position:absolute;top:50px;right:22px;font-size:26px;line-height:1}
+#toast{position:absolute;left:20px;right:20px;bottom:92px;z-index:9;background:var(--ink);color:#fff;border-radius:16px;padding:13px 16px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1}
+@media(max-width:1000px){.rail,.notes{display:none}}
+@media(max-width:520px){header.top{display:none}.layout{padding:0}.phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0}.screen{border-radius:0}.island{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-notes="on">
+<header class="top"><img id="logo" alt="Jana Roemer"><small>Attune to the Moon in your pocket · an unofficial concept for Jana</small><span class="sp"></span><span class="tag">Clickable</span><button class="tag" id="nt" aria-pressed="true">Notes</button></header>
+<div class="layout">
+<nav class="rail" id="rail"></nav>
+<main class="phone"><div class="screen">
+<div class="sbar"><span>8:47</span><span>●●●</span></div><div class="island"></div>
+<div id="view"></div>
+<nav class="tabs" id="tabs"></nav>
+<div id="player"></div>
+<div id="toast" role="status"></div>
+</div></main>
+<aside class="notes" id="notes"></aside>
+</div>
+<script>
+var W='https://static.wixstatic.com/media/63b54a_';
+function img(id,w,h){return W+id+'/v1/fill/w_'+w+',h_'+(h||w)+',al_c,q_85/a.jpg'}
+document.getElementById('logo').src=W+'542b41d688f245a1a93a23bd23b9b8db~mv2.png';
+/* name, glyph, collage, element, mode, ruler, theme, season, year of the practice shown on the site */
+var S=[
+['Aries','♈','7abb','Fire','Cardinal','Mars','Believing in your own way of being','Mar 20 – Apr 19','2019'],
+['Taurus','♉','','Earth','Fixed','Venus','Indulge in your senses','Apr 20 – May 20','2019'],
+['Gemini','♊','','Air','Mutable','Mercury','The higher and the lower mind','May 21 – Jun 20','2018'],
+['Cancer','♋','','Water','Cardinal','Moon','Self-nurturing and the Mother','Jun 21 – Jul 22','2018'],
+['Leo','♌','','Fire','Fixed','Sun','Dream your greatest dream','Jul 23 – Aug 22','2018'],
+['Virgo','♍','','Earth','Mutable','Mercury','Turning routines into rituals','Aug 23 – Sep 22','2018'],
+['Libra','♎','','Air','Cardinal','Venus','Meeting in the heart','Sep 23 – Oct 22','2018'],
+['Scorpio','♏','','Water','Fixed','Mars and Pluto','What hides beneath the surface','Oct 23 – Nov 21','2018'],
+['Sagittarius','♐','','Fire','Mutable','Jupiter','Restoring faith, aiming at the heart','Nov 22 – Dec 20','2018'],
+['Capricorn','♑','','Earth','Cardinal','Saturn','Boundaries and devotional discipline','Dec 21 – Jan 19','2018'],
+['Aquarius','♒','','Air','Fixed','Saturn and Uranus','Ground and gain perspective','Jan 20 – Feb 18','2019'],
+['Pisces','♓','','Water','Mutable','Jupiter and Neptune','Awareness inside the dream','Feb 19 – Mar 19','2019']];
+/* collages, Aries to Pisces */
+var ART=[
+'bd7087dfca7548d882a465df6f7b7481~mv2_d_1200_1200_s_2.jpg',
+'1e4d78c5648e481c907888df47677dd7~mv2_d_2000_2000_s_2.jpg',
+'9c17fd1d124e447d9e062e521268aa4e~mv2_d_1200_1200_s_2.jpg',
+'972839e03b084f0387c635a63356ebf6~mv2_d_2000_2000_s_2.jpg',
+'7abb1382ff764cb088d9e833bdf39932~mv2.jpg',
+'ece751a56a87460ba3296b276175acfb~mv2.jpg',
+'2a255afadec441d4b5724aa8602a6683~mv2.jpg',
+'55333f081efa4bb9a8562aecad9fb8a2~mv2.jpg',
+'b58f64d24b674ba594fe2d363e14a10e~mv2.jpg',
+'bcac3537e29849ebae16003dbdccef7e~mv2.jpeg',
+'64f81fe2feb14965b2500ff8c6e72946~mv2_d_1600_1600_s_2.jpg',
+'5cedb715674440158d60ac8bf9ef1e1e~mv2_d_1877_1877_s_2.jpg'];
+var CUR=8;
+var st={v:'today',el:'All',sign:8,sound:'Soundscape',skip:false,sleep:true,play:false,t:0,entries:[],saved:false,rsvp:false,altar:{},plan:'Curious',set:{moon:true,bed:true,off:false}};
+var timer=null,$=function(q){return document.querySelector(q)};
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function art(i,w){return '<img class="art" alt="'+S[i][0]+' collage" src="'+img(ART[i],w||400)+'">'}
+function head(e,t){return '<div class="row"><div><div class="eye">'+e+'</div><h1>'+t+'</h1></div><button class="me" data-go="you" aria-label="Your membership">☾</button></div>'}
+function sw(k,on,l){return '<button class="sw" data-sw="'+k+'" aria-pressed="'+on+'" aria-label="'+l+'"></button>'}
+var V={};
+V.today=function(){return head('Tuesday, 8 December','New Moon in <em>Sagittarius</em>')+
+'<div class="card hero">'+art(8,700)+'<div class="in"><div class="eye">Astro Nidra · Sagittarius season</div><h3>Point your arrow toward the heart</h3><p class="sub">Lie down, close your eyes and follow Jana\'s voice.</p><button class="btn" data-play="8">Lie down and listen</button></div></div>'+
+'<h2>Open <em>right now</em></h2><div class="now">'+
+[['☉','Rest','Sun in Sagittarius','p'],['☿','Breath','Mercury in Sagittarius','b'],['♂','Walk','Mars in Virgo','w'],['☽','Attune','Moon in Sagittarius','a']].map(function(x){return '<button data-now="'+x[3]+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+
+'</div><div class="card"><div class="eye">Tonight · together</div><div class="big">New Moon Circle</div><p class="sub">Bring a journal, a pen and something for your altar.</p><button class="btn ghost" data-go="circle">'+(st.rsvp?'You are in the circle':'Join the circle')+'</button></div>'};
+function wheel(){var h='<svg class="wheel" viewBox="0 0 300 300" role="group" aria-label="Zodiac wheel">';
+ for(var i=0;i<12;i++){var a=(180+i*30+15)*Math.PI/180,x=150+118*Math.cos(a),y=150-118*Math.sin(a),on=i===st.sign;
+ h+='<g data-sign="'+i+'" tabindex="0" role="button" aria-label="'+S[i][0]+'"><circle cx="'+x+'" cy="'+y+'" r="23" fill="'+(on?'#33284A':'#fff')+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="20" fill="'+(on?'#fff':'#33284A')+'">'+S[i][1]+'︎</text></g>'}
+ [['☉',8,-9],['☽',8,9],['☿',8,0,62],['♂',5,0]].forEach(function(m){var a=(180+m[1]*30+15+m[2])*Math.PI/180,r=m[3]||80,x=150+r*Math.cos(a),y=150-r*Math.sin(a);h+='<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="19" fill="#B8765F">'+m[0]+'︎</text>'});
+ return h+'<circle cx="150" cy="150" r="42" fill="none" stroke="#33284A" stroke-opacity=".2"/><text x="150" y="147" text-anchor="middle" font-size="12" fill="#33284A">New Moon</text><text x="150" y="163" text-anchor="middle" font-size="12" fill="#33284A">8 Dec</text></svg>'}
+V.sky=function(){var s=S[st.sign];return head('The cosmic clock','The sky <em>today</em>')+wheel()+
+'<div class="card"><div class="eye">'+s[3]+' · '+s[4]+' · ruled by '+s[5]+'</div><div class="big">'+s[0]+'</div><p class="sub">'+s[6]+'.</p><button class="btn ghost" data-season="'+st.sign+'">See this season\'s nidra</button></div>'+
+'<h2>Coming <em>up</em></h2><div class="card">'+[['10','Dec','Moon enters Capricorn','Your daily attunement changes'],['21','Dec','Winter solstice · Yule','Celtic Wheel Nidra opens'],['23','Dec','Full Moon in Cancer','US evening']].map(function(d){return '<div class="li"><div class="d">'+d[0]+'<small>'+d[1]+'</small></div><div><b>'+d[2]+'</b><span>'+d[3]+'</span></div></div>'}).join('')+'</div>'};
+V.library=function(){var els=['All','Fire','Earth','Air','Water'];return head('Astro Nidras','Twelve <em>seasons</em>')+
+'<div class="chips">'+els.map(function(e){return '<button class="chip" data-el="'+e+'" aria-pressed="'+(st.el===e)+'">'+e+'</button>'}).join('')+'</div><div class="grid">'+
+S.map(function(s,i){return st.el!=='All'&&s[3]!==st.el?'':'<button class="'+(i===CUR?'':'rest')+'" data-season="'+i+'">'+art(i,240)+'<b>'+s[0]+'</b></button>'}).join('')+
+'</div><p class="sub">The season you are in is in full colour. The others rest until the Sun returns to them.</p><p class="sub">Collages by Jess Wells.</p>'};
+V.season=function(){var i=st.sign,s=S[i],now=i===CUR;return '<button class="chip" data-go="library">← All seasons</button><div class="card hero">'+art(i,700)+'<div class="in"><div class="eye">'+s[3]+' · '+s[4]+' · '+s[5]+'</div><h3>'+s[0]+' season</h3><p class="sub">'+s[6]+'.<br>'+s[7]+' · from the '+s[8]+' Astro Nidra</p>'+
+(now?'<button class="btn" data-play="'+i+'">Lie down and listen</button>':'<button class="btn" data-buy="'+i+'">Keep this one · $11</button><button class="btn ghost" data-remind="'+i+'">Tell me when the Sun returns</button>')+'</div></div>'};
+V.journal=function(){return head('Write first, read after','Your moon <em>journal</em>')+
+'<p class="sub">What did you notice? Write it before you read anything about the sky.</p><textarea id="jt" placeholder="In the practice I noticed…" aria-label="Journal entry"></textarea><button class="btn" data-save>Save under tonight\'s moon</button>'+
+(st.saved?'<div class="card"><div class="eye">Now the sky · Sagittarius</div><p class="sub">A time of restoring faith, tuning intuition and purpose.</p><div class="hold">Jana\'s own note for this moon goes here, in her words or her voice.</div></div>':'<p class="sub">Jana\'s note for this moon opens after you save.</p>')+
+(st.entries.length?'<h2>This <em>cycle</em></h2><div class="card">'+st.entries.map(function(e){return '<div class="li"><div class="d">☽</div><div><b>New Moon · Sagittarius</b><span>'+esc(e)+'</span></div></div>'}).join('')+'</div>':'')};
+V.circle=function(){return head('Gather','Moon <em>circles</em>')+
+'<div class="card"><div class="eye">Tonight · 7:00 pm (sample time)</div><div class="big">New Moon Circle</div><p class="sub">A new cycle: go inward, let go, get clear, set intentions. All genders welcome.</p><h2>Prepare your <em>space</em></h2>'+
+['A journal','A pen','Something for your altar'].map(function(x,i){return '<div class="li" style="justify-content:space-between"><span>'+x+'</span>'+sw('al'+i,!!st.altar[i],x)+'</div>'}).join('')+
+'<button class="btn" data-rsvp>'+(st.rsvp?'You are in · leave':'Join the circle')+'</button></div><div class="card"><div class="eye">21 December</div><div class="big">Solstice gathering</div><p class="sub">The turn of the Celtic Wheel.</p></div>'};
+V.you=function(){return head('Your rhythm','Membership')+
+[['Curious','$0','Astrology updates, your birth chart, today\'s attunement'],['Expander','$22 / month','Astro Nidras, breath, walking meditations, journal prompts, New Moon Circles']].map(function(p){return '<div class="card"><div class="row"><div class="big">'+p[0]+'</div><b>'+p[1]+'</b></div><p class="sub">'+p[2]+'</p><button class="btn '+(st.plan===p[0]?'':'ghost')+'" data-plan="'+p[0]+'">'+(st.plan===p[0]?'Your pass':'Choose '+p[0])+'</button></div>'}).join('')+
+'<div class="card">'+[['moon','Tell me when the Moon changes sign'],['bed','Gentle bedtime reminder'],['off','Save this season for offline']].map(function(x){return '<div class="li" style="justify-content:space-between"><span>'+x[1]+'</span>'+sw(x[0],st.set[x[0]],x[1])+'</div>'}).join('')+'</div>'};
+var NAV=[['today','☽','Tonight'],['sky','☉','Sky'],['library','✦','Nidras'],['journal','✎','Journal'],['circle','○','Circle']];
+var N={
+today:['Tonight',['Opens on what the sky opens today, so nobody has to choose from a long list at bedtime.','The four cards follow the clocks Attune to the Moon already uses: Sun, Mercury, Mars and Moon.']],
+sky:['The sky',['Tap any sign. Planet marks show where today\'s practices come from.','The app version can nudge members each time the Moon changes sign.']],
+library:['Twelve seasons',['Jana\'s existing collages become the library.','Out-of-season nidras rest, and can still be bought one by one.']],
+season:['A season',['Single purchase for people who are not members yet.','A reminder brings them back when that season returns.']],
+journal:['Journal first',['Built on Jana\'s story: the journal entries often came before reading the stars.','The member writes first. Only then does Jana\'s note open.']],
+circle:['Moon circles',['Reservation, preparation and reminder in one place.']],
+you:['Membership',['The two passes and prices already on attunetothemoon.com.','Offline listening and bedtime reminders are what a phone adds over the website.']],
+player:['The practice',['Sound or silence, because Jana has offered both.','Skip the astrology intro, or drift off at the end.','Every practice is Jana\'s own recording. Nothing is generated.']]};
+function notes(k){var n=N[k];$('#notes').innerHTML='<h2>'+n[0]+'</h2><ul>'+n[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>Unofficial concept, not a live product. Season themes, passes, prices, circle preparation and collages come from janaroemer.com and attunetothemoon.com. Collages by Jess Wells. The sky dates and planet positions are for this sample day. The circle time, journal, reminders and offline mode are concept features. No audio is included.</p>'}
+function draw(keep){var v=st.v,el=$('#view'),y=el.scrollTop;el.innerHTML=V[v]();el.scrollTop=keep?y:0;var tab=v==='season'?'library':v;
+ $('#tabs').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===tab?'on':'')+'"><i>'+n[1]+'︎</i>'+n[2]+'</button>'}).join('');
+ $('#rail').innerHTML=NAV.concat([['you','','Membership']]).map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===tab?'on':'')+'">'+n[2]+'</button>'}).join('');notes(v)}
+function player(){var s=S[st.sign],m=Math.floor(st.t/60),sec=('0'+st.t%60).slice(-2);$('#player').innerHTML='<button class="x" data-close aria-label="Close">×</button>'+art(st.sign,420)+'<h3>'+s[0]+' season<br>Astro Nidra</h3><p class="sub">Guided by Jana · about 35 minutes<br>(audio not included in this concept)</p>'+
+'<div class="chips">'+['Soundscape','Silence'].map(function(x){return '<button class="chip" data-sound="'+x+'" aria-pressed="'+(st.sound===x)+'">'+x+'</button>'}).join('')+'</div>'+
+'<div class="li"><span>Skip the astrology intro</span>'+sw('skip',st.skip,'Skip intro')+'</div><div class="li"><span>Let me fall asleep at the end</span>'+sw('sleep',st.sleep,'Fall asleep')+'</div>'+
+'<div class="bar"><i style="width:'+Math.min(100,st.t/21)+'%"></i></div><div class="time"><span>'+m+':'+sec+'</span><span>35:00</span></div><button class="btn" data-toggle>'+(st.play?'Pause':'Play')+'</button><button class="btn ghost" data-done>Finish and write</button>'}
+function stop(){clearInterval(timer);st.play=false}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(function(){t.classList.remove('on')},2600)}
+function go(v){stop();$('#player').classList.remove('on');st.v=v;draw()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-play],[data-now],[data-sign],[data-season],[data-el],[data-buy],[data-remind],[data-save],[data-rsvp],[data-sw],[data-plan],[data-close],[data-sound],[data-toggle],[data-done],#nt');if(!b)return;var d=b.dataset;
+ if(b.id==='nt'){var off=document.body.dataset.notes==='on';document.body.dataset.notes=off?'off':'on';b.setAttribute('aria-pressed',!off);return}
+ if(d.go)return go(d.go);
+ if(d.play!==undefined){st.sign=+d.play;st.t=0;player();$('#player').classList.add('on');notes('player');return}
+ if(d.now){if(d.now==='p'){st.sign=CUR;st.t=0;player();$('#player').classList.add('on');notes('player')}else toast({b:'Universal Breath Practice for Mercury in Sagittarius would start here.',w:'Cosmic Walking Meditation for Mars in Virgo would start here.',a:'Today\'s attunement for the Moon in Sagittarius would start here.'}[d.now]);return}
+ if(d.sign!==undefined){st.sign=+d.sign;return draw(true)}
+ if(d.season!==undefined){st.sign=+d.season;return go('season')}
+ if(d.el){st.el=d.el;return draw(true)}
+ if(d.buy!==undefined)return toast('Concept only: '+S[+d.buy][0]+' season would be added to your library.');
+ if(d.remind!==undefined)return toast('We will tell you when the Sun enters '+S[+d.remind][0]+'.');
+ if(b.hasAttribute('data-save')){var v=$('#jt').value.trim();if(!v)return toast('Write a line first, even one word.');st.entries.unshift(v);st.saved=true;return draw()}
+ if(b.hasAttribute('data-rsvp')){st.rsvp=!st.rsvp;draw(true);return toast(st.rsvp?'You are in. A reminder comes an hour before.':'Your place is released.')}
+ if(d.sw){var k=d.sw;if(k.indexOf('al')===0)st.altar[k.slice(2)]=!st.altar[k.slice(2)];else if(k==='skip'||k==='sleep'){st[k]=!st[k];return player()}else st.set[k]=!st.set[k];return draw(true)}
+ if(d.plan){st.plan=d.plan;draw(true);return toast('Concept only: no payment is taken.')}
+ if(b.hasAttribute('data-close'))return go(st.v);
+ if(d.sound){st.sound=d.sound;return player()}
+ if(b.hasAttribute('data-toggle')){if(st.play)stop();else{st.play=true;timer=setInterval(function(){st.t+=15;if(st.t>=2100){st.t=2100;stop()}player()},1000)}return player()}
+ if(b.hasAttribute('data-done'))return go('journal')});
+document.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('g[data-sign]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.sign=+g.dataset.sign;draw(true)}});
+var h=location.hash.slice(1);if(V[h])st.v=h;draw();
+if(h==='player'){st.sign=CUR;player();$('#player').classList.add('on');notes('player')}
+</script>
+</body></html>
